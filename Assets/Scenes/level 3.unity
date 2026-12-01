@@ -1422,7 +1422,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 5bf2931b30f3ba8178b1fd33450fbbfa, type: 3}
   m_Color: {r: 0.7, g: 0.45, b: 0.9, a: 1}
@@ -1811,13 +1811,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 244302086118117383, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 244302086118117383, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5055653149878107670, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2
+      value: 1.9588
       objectReference: {fileID: 0}
     - target: {fileID: 5055653149878107670, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2
+      value: 1.9736
       objectReference: {fileID: 0}
     - target: {fileID: 5055653149878107670, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
       propertyPath: m_LocalScale.z
@@ -1825,11 +1833,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5055653149878107670, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 20.5
+      value: 20.3136
       objectReference: {fileID: 0}
     - target: {fileID: 5055653149878107670, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.5
+      value: -0.5964
       objectReference: {fileID: 0}
     - target: {fileID: 5055653149878107670, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1882,6 +1890,18 @@ PrefabInstance:
     - target: {fileID: 6563476030004588369, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
       propertyPath: minimumDistance
       value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7773054691852206091, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 3789026788329696013, guid: 887ee18fbd22c01478d41324160058e1, type: 3}
+    - target: {fileID: 7773054691852206091, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_DrawMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7773054691852206091, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_SpriteSortPoint
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2273,7 +2293,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 5bf2931b30f3ba8178b1fd33450fbbfa, type: 3}
   m_Color: {r: 0.7, g: 0.45, b: 0.9, a: 1}
@@ -3148,7 +3168,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 5bf2931b30f3ba8178b1fd33450fbbfa, type: 3}
   m_Color: {r: 0.7, g: 0.45, b: 0.9, a: 1}
@@ -3292,6 +3312,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 244302086118117383, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 244302086118117383, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5055653149878107670, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -3364,6 +3392,10 @@ PrefabInstance:
       propertyPath: minimumDistance
       value: 0.4
       objectReference: {fileID: 0}
+    - target: {fileID: 7773054691852206091, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 3789026788329696013, guid: 887ee18fbd22c01478d41324160058e1, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3448,7 +3480,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 5bf2931b30f3ba8178b1fd33450fbbfa, type: 3}
   m_Color: {r: 0.33, g: 0.2, b: 0.45, a: 1}
@@ -3964,8 +3996,8 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
+    oldSize: {x: 6.34, y: 4.84}
+    newSize: {x: 6.34, y: 4.84}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -4021,12 +4053,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 5bf2931b30f3ba8178b1fd33450fbbfa, type: 3}
-  m_Color: {r: 0.2, g: 1, b: 0.45, a: 0.85}
+  m_Sprite: {fileID: -1965961733082404792, guid: 562282222b413e043b3f388669c6f7fb, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 6.34, y: 4.84}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -4041,8 +4073,8 @@ Transform:
   m_GameObject: {fileID: 2008863876}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 78.3, y: 0.55, z: 0}
-  m_LocalScale: {x: 2, y: 4, z: 1}
+  m_LocalPosition: {x: 77.255, y: 0.55, z: 0}
+  m_LocalScale: {x: 0.6703, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -4128,6 +4160,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 244302086118117383, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 244302086118117383, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5055653149878107670, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -4200,6 +4240,10 @@ PrefabInstance:
       propertyPath: minimumDistance
       value: 0.4
       objectReference: {fileID: 0}
+    - target: {fileID: 7773054691852206091, guid: 49216f021a69be740a5c26936a1ea9ef, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 3789026788329696013, guid: 887ee18fbd22c01478d41324160058e1, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
