@@ -278,7 +278,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 5bf2931b30f3ba8178b1fd33450fbbfa, type: 3}
   m_Color: {r: 0.85, g: 0.75, b: 0.5, a: 1}
@@ -2150,11 +2150,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6050898319871057018, guid: 36e45102969863749b43db44512d8839, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14
+      value: -0.69
       objectReference: {fileID: 0}
     - target: {fileID: 6050898319871057018, guid: 36e45102969863749b43db44512d8839, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1
+      value: -0.85
       objectReference: {fileID: 0}
     - target: {fileID: 6050898319871057018, guid: 36e45102969863749b43db44512d8839, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2517,7 +2517,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 5bf2931b30f3ba8178b1fd33450fbbfa, type: 3}
   m_Color: {r: 0.85, g: 0.75, b: 0.5, a: 1}
@@ -3014,7 +3014,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 5bf2931b30f3ba8178b1fd33450fbbfa, type: 3}
   m_Color: {r: 0.45, g: 0.4, b: 0.32, a: 1}
@@ -3766,7 +3766,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 5bf2931b30f3ba8178b1fd33450fbbfa, type: 3}
   m_Color: {r: 0.45, g: 0.4, b: 0.32, a: 1}
@@ -3962,7 +3962,8 @@ Animation:
   m_Enabled: 1
   serializedVersion: 4
   m_Animation: {fileID: 0}
-  m_Animations: []
+  m_Animations:
+  - {fileID: 7400000, guid: add732e023b1395429fd25d699668ef6, type: 2}
   m_WrapMode: 0
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0

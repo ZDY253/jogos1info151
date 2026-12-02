@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7222183488353158538}
   - component: {fileID: 3566621321382487089}
   - component: {fileID: 6563476030004588369}
+  - component: {fileID: 1452055288602965061}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -134,7 +135,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.67, y: 7.31}
+    oldSize: {x: 1.3342857, y: 2.0885713}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -198,3 +199,25 @@ MonoBehaviour:
   position2: {fileID: 0}
   velocity: 5
   minimumDistance: 1
+--- !u!95 &1452055288602965061
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6370665845303281393}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 308e563a768799a46a8f0d1cc148494c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
