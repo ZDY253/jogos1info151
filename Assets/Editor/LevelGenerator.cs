@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -21,6 +22,10 @@ public static class LevelGenerator
     private const string PlayerPrefabPath = "Assets/Prefabs/Player.prefab";
     private const string EnemyProjectilePrefabPath = "Assets/Prefabs/ProjetilInimigo.prefab";
     private const string WhiteSpritePath = "Assets/Sprites/Utilidades/white.png";
+    private const string QuincySheetPath = "Assets/Sprites/Personagem/quincy.png";
+    private const string QuincyControllerPath = "Assets/Animations/Quincy.controller";
+    private const string ArrowControllerPath = "Assets/Animations/FlechaEnergia.controller";
+    private const string ArrowSheetPath = "Assets/Sprites/Perigos/Sprite Sheet de Flechas de Energia Azul.png";
 
     private static readonly string[] BackgroundPaths =
     {
@@ -319,8 +324,8 @@ public static class LevelGenerator
             enemies = new EnemySpot[0],
             shooters = new[]
             {
-                new Vector2(9f, -0.25f),
-                new Vector2(46.5f, -0.25f)
+                new Vector2(9f, 0f),
+                new Vector2(46.5f, 0f)
             }
         });
 
@@ -370,7 +375,7 @@ public static class LevelGenerator
             },
             shooters = new[]
             {
-                new Vector2(53f, -0.25f)
+                new Vector2(53f, 0f)
             }
         });
 
@@ -634,10 +639,26 @@ public static class LevelGenerator
 
         SpriteRenderer renderer = shooter.AddComponent<SpriteRenderer>();
         SpriteRenderer enemyRenderer = enemyPrefab.GetComponent<SpriteRenderer>();
-        renderer.sprite = enemyRenderer != null ? enemyRenderer.sprite : white;
-        renderer.color = new Color(0.9f, 0.35f, 0.35f);
+
+        Sprite[] quincyFrames = AssetDatabase.LoadAllAssetsAtPath(QuincySheetPath)
+            .OfType<Sprite>()
+            .Where(sprite => sprite.name.StartsWith("quincy_"))
+            .OrderBy(sprite => sprite.name)
+            .ToArray();
+
+        renderer.sprite = quincyFrames.Length > 0
+            ? quincyFrames[0]
+            : (enemyRenderer != null ? enemyRenderer.sprite : white);
+        renderer.color = Color.white;
         renderer.sortingOrder = 1;
         renderer.sharedMaterial = litMaterial;
+
+        Animator animator = shooter.AddComponent<Animator>();
+        RuntimeAnimatorController quincyController =
+            AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(QuincyControllerPath);
+
+        if (quincyController != null)
+            animator.runtimeAnimatorController = quincyController;
 
         BoxCollider2D collider = shooter.AddComponent<BoxCollider2D>();
         collider.isTrigger = true;
@@ -728,10 +749,24 @@ public static class LevelGenerator
         projectile.transform.localScale = Vector3.one * 0.8f;
 
         SpriteRenderer renderer = projectile.AddComponent<SpriteRenderer>();
-        renderer.sprite = white;
-        renderer.color = new Color(1f, 0.25f, 0.2f);
+
+        Sprite[] arrowFrames = AssetDatabase.LoadAllAssetsAtPath(ArrowSheetPath)
+            .OfType<Sprite>()
+            .Where(sprite => sprite.name.StartsWith("flecha_"))
+            .OrderBy(sprite => sprite.name)
+            .ToArray();
+
+        renderer.sprite = arrowFrames.Length > 0 ? arrowFrames[0] : white;
+        renderer.color = Color.white;
         renderer.sortingOrder = 4;
         renderer.sharedMaterial = litMaterial;
+
+        Animator animator = projectile.AddComponent<Animator>();
+        RuntimeAnimatorController arrowController =
+            AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(ArrowControllerPath);
+
+        if (arrowController != null)
+            animator.runtimeAnimatorController = arrowController;
 
         CircleCollider2D collider = projectile.AddComponent<CircleCollider2D>();
         collider.isTrigger = true;

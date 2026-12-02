@@ -100,67 +100,375 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sprite Sheet de Flechas de Energia Azul_0
+      name: flecha_00
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1536
-        height: 1024
-      alignment: 0
+        x: 36
+        y: 770
+        width: 86
+        height: 88
+      alignment: 9
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 239d1c4843ea383d0800000000000000
-      internalID: -3205526969168832206
+      spriteID: 80f80074883469a739e43778209f060a
+      internalID: -1937038123
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite Sheet de Flechas de Energia Azul_1
+      name: flecha_01
       rect:
         serializedVersion: 2
-        x: 0
-        y: 39
-        width: 454
-        height: 292
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 169
+        y: 812
+        width: 15
+        height: 5
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a72f68ca4fdaa3c4eafc36f6aac9a3c7
-      internalID: -1102129526
+      spriteID: 9ca5b53e92fc91b2f8f170634a858019
+      internalID: -878616285
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Sprite Sheet de Flechas de Energia Azul_2
+      name: flecha_02
       rect:
         serializedVersion: 2
-        x: 1133
-        y: 394
-        width: 403
-        height: 236
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 208
+        y: 759
+        width: 128
+        height: 110
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d31ffba9a7ac5ff4c97d1457c944712a
-      internalID: -1108355389
+      spriteID: e55dcb8a7e7293d48a2bcc34d0f02d09
+      internalID: -57666740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_03
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 752
+        width: 149
+        height: 134
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6e2a8ed54c280a5e9c877c7abe4ddc7
+      internalID: -76749691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_04
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 730
+        width: 177
+        height: 184
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 306fba3f7368ad8ee82ff082b21c13eb
+      internalID: 2060551277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_05
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 708
+        width: 206
+        height: 229
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00326821954f15e2f9ce9997e9241994
+      internalID: 1211471180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_06
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 703
+        width: 219
+        height: 211
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f86fc2a6fa43e7bcb80c13d7148f77eb
+      internalID: 1134164298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_07
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 703
+        width: 280
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e89f2e3b118730982a6c7ca7b8c837b7
+      internalID: 35145486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_08
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 424
+        width: 334
+        height: 177
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e429ffdcfc08ad4db728190185e8eee
+      internalID: 784120278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_09
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 435
+        width: 339
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a821028fe9e22e5f098dd0d3dd6f0649
+      internalID: 434857361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_10
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 432
+        width: 365
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9921c2c6c575e588f93d0cbd4a005884
+      internalID: 1459420214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_11
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 424
+        width: 377
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fb61344a903fae3bb44a23ea98fac38
+      internalID: 1596252340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_12
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 100
+        width: 409
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c55b6c4037970b07b30fbab252356e6
+      internalID: 1451928042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_13
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 116
+        width: 368
+        height: 148
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43796b875013f3f4ea12fdd05a57f6a4
+      internalID: 1330946818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_14
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 112
+        width: 112
+        height: 159
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be44ca6822afda0388d7984c1eafa75f
+      internalID: -599492084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_15
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 96
+        width: 222
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b375111357e63e40a6bcd1c801f353e
+      internalID: -321352178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flecha_16
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 77
+        width: 306
+        height: 226
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06ed1695066a490a4a96dd486c31a78f
+      internalID: 2040522002
       vertices: []
       indices: 
       edges: []
@@ -182,6 +490,23 @@ TextureImporter:
       Sprite Sheet de Flechas de Energia Azul_0: -3205526969168832206
       Sprite Sheet de Flechas de Energia Azul_1: -1102129526
       Sprite Sheet de Flechas de Energia Azul_2: -1108355389
+      flecha_00: -1937038123
+      flecha_01: -878616285
+      flecha_02: -57666740
+      flecha_03: -76749691
+      flecha_04: 2060551277
+      flecha_05: 1211471180
+      flecha_06: 1134164298
+      flecha_07: 35145486
+      flecha_08: 784120278
+      flecha_09: 434857361
+      flecha_10: 1459420214
+      flecha_11: 1596252340
+      flecha_12: 1451928042
+      flecha_13: 1330946818
+      flecha_14: -599492084
+      flecha_15: -321352178
+      flecha_16: 2040522002
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

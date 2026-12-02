@@ -10,9 +10,16 @@ public class EnemyShooter : MonoBehaviour
     [SerializeField] private float range = 16f;
     [SerializeField] private float cooldown = 1.7f;
     [SerializeField] private float aimHeight = 1.2f;
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     private Transform player;
     private float nextShot;
+
+    private void Awake()
+    {
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponent<SpriteRenderer>();
+    }
 
     private void Start()
     {
@@ -26,7 +33,24 @@ public class EnemyShooter : MonoBehaviour
 
     private void Update()
     {
-        if (player == null || projectilePrefab == null)
+        if (player == null)
+            return;
+
+        // O Quincy sempre olha para o lado em que o personagem esta.
+        bool playerOnRight = player.position.x >= transform.position.x;
+
+        if (spriteRenderer != null)
+            spriteRenderer.flipX = !playerOnRight;
+
+        // O ponto de tiro acompanha a virada, para a flecha sair do lado certo.
+        if (firePoint != null)
+        {
+            Vector3 local = firePoint.localPosition;
+            local.x = Mathf.Abs(local.x) * (playerOnRight ? 1f : -1f);
+            firePoint.localPosition = local;
+        }
+
+        if (projectilePrefab == null)
             return;
 
         if (GameManager.Instance != null && (GameManager.Instance.IsGameOver || GameManager.Instance.IsLevelComplete))

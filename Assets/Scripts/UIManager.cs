@@ -151,7 +151,7 @@ public class UIManager : MonoBehaviour
         TextMeshProUGUI info = MakeLabel(panel.transform, "Info", 20, TextAlignmentOptions.TopLeft,
             new Color(0.85f, 0.88f, 0.95f),
             new Vector2(18f, -202f), new Vector2(440f, 80f));
-        info.text = "Setas ou A/D: mover\nEspaco: pular    Botao direito: atirar\nColete as moedas e chegue ao portal!";
+        info.text = "Setas ou A/D: mover\nEspaco: pular    V: atirar\nColete as moedas e chegue ao portal!";
     }
 
     private void BuildOverlay(Transform parent)
@@ -201,7 +201,7 @@ public class UIManager : MonoBehaviour
         rt.anchorMin = rt.anchorMax = new Vector2(0f, 0f);
         rt.pivot = new Vector2(0f, 0f);
 
-        hint.text = "Setas/A-D: mover    Espaco: pular    Botao direito: atirar";
+        hint.text = "Setas/A-D: mover    Espaco: pular    V: atirar";
         hint.gameObject.name = "Dica de Controles";
 
         controlsHint = hint.gameObject;
