@@ -34,6 +34,16 @@ public class PlayerHealth : MonoBehaviour
             Current = null;
     }
 
+    /// <summary>Congela controles e tiro (usado ao concluir a fase).</summary>
+    public void Freeze()
+    {
+        if (controller != null)
+            controller.SetControlEnabled(false);
+
+        if (shooter != null)
+            shooter.enabled = false;
+    }
+
     public void Kill(string reason)
     {
         if (IsDead)

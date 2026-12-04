@@ -49,6 +49,10 @@ public class Projetil : MonoBehaviour
             return;
         }
 
+        // Moedas, portal, abismo etc. sao triggers: o tiro passa por eles.
+        if (other.isTrigger)
+            return;
+
         Destroy(gameObject);
     }
 }

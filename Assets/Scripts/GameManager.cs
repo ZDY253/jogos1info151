@@ -23,9 +23,13 @@ public class GameManager : MonoBehaviour
     public bool IsLevelComplete { get; private set; }
     public LevelConfig Config => levelConfig;
 
+    private const string AllLevelsKey = "AllLevelsCompleted";
+
+    /// <summary>True depois que o jogador termina a ultima fase (salvo em PlayerPrefs).</summary>
+    public bool AllLevelsCompleted => PlayerPrefs.GetInt(AllLevelsKey, 0) == 1;
+
     private LevelConfig levelConfig;
     private string previousScene = "";
-
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Bootstrap()
     {
@@ -78,6 +82,8 @@ public class GameManager : MonoBehaviour
                 TotalCoins = 0;
                 Deaths = 0;
             }
+
+            LevelExtras.Setup(levelConfig);
         }
         else
         {
@@ -145,6 +151,15 @@ public class GameManager : MonoBehaviour
 
         IsLevelComplete = true;
         Time.timeScale = 0f;
+
+        if (PlayerHealth.Current != null)
+            PlayerHealth.Current.Freeze();
+
+        if (string.IsNullOrEmpty(levelConfig.nextScene))
+        {
+            PlayerPrefs.SetInt(AllLevelsKey, 1);
+            PlayerPrefs.Save();
+        }
 
         if (UIManager.Instance != null)
             UIManager.Instance.ShowLevelComplete(LevelCoins, levelConfig.totalCoins, string.IsNullOrEmpty(levelConfig.nextScene));

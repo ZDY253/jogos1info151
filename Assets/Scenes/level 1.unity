@@ -378,7 +378,7 @@ MonoBehaviour:
   levelNumber: 1
   levelTitle: 'Fase 1: Karakura'
   totalCoins: 10
-  timeLimit: 0
+  timeLimit: 70
   nextScene: level2
 --- !u!4 &103754086
 Transform:

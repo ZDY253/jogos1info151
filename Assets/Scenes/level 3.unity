@@ -934,7 +934,7 @@ MonoBehaviour:
   levelNumber: 3
   levelTitle: 'Fase 3: Hueco Mundo'
   totalCoins: 10
-  timeLimit: 0
+  timeLimit: 70
   nextScene: level 4
 --- !u!4 &437246293
 Transform:

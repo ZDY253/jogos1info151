@@ -1532,7 +1532,7 @@ MonoBehaviour:
   levelNumber: 5
   levelTitle: 'Fase 5: Palacio do Rei'
   totalCoins: 10
-  timeLimit: 60
+  timeLimit: 50
   nextScene: 
 --- !u!4 &914536638
 Transform:

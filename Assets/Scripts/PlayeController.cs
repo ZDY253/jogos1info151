@@ -19,6 +19,13 @@ public class PlatformController : MonoBehaviour
     [SerializeField] private float fallMultiplier = 2.5f;
     [SerializeField] private float lowJumpMultiplier = 2f;
 
+    [Header("Jump Feel")]
+    [SerializeField] private float coyoteTime = 0.1f;
+    [SerializeField] private float jumpBufferTime = 0.1f;
+
+    [Header("Shot Cooldown")]
+    [SerializeField] private float shotCooldown = 0.4f;
+
     [Header("Ground Check")]
     [SerializeField] private Transform groundCheckPoint;
     [SerializeField] private LayerMask groundLayer;
@@ -43,6 +50,11 @@ public class PlatformController : MonoBehaviour
     private bool isJumping;
     private bool isGrounded;
     private bool controlEnabled = true;
+    private float coyoteCounter;
+    private float jumpBufferCounter;
+    private float nextShotTime;
+
+    public bool IsGrounded => isGrounded;
 
     private void Awake()
     {
@@ -114,6 +126,8 @@ public class PlatformController : MonoBehaviour
         moveInput = moveAction.ReadValue<Vector2>();
 
         CheckGrounded();
+
+        HandleJump();
 
         ApplyJumpPhysics();
     }
@@ -197,14 +211,37 @@ public class PlatformController : MonoBehaviour
         }
     }
 
-    private void OnJumpPerformed(InputAction.CallbackContext context)
+    // Coyote time: ainda pula por um instante depois de sair da borda.
+    // Jump buffer: o pulo apertado um pouco antes de pousar e guardado.
+    private void HandleJump()
     {
         if (isGrounded)
+            coyoteCounter = coyoteTime;
+        else
+            coyoteCounter -= Time.deltaTime;
+
+        jumpBufferCounter -= Time.deltaTime;
+
+        if (jumpBufferCounter > 0f && coyoteCounter > 0f && rb.linearVelocity.y <= 0.1f)
         {
-            // Apply jump force
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-            isJumping = true;
+            isJumping = jumpAction.IsPressed();
+            jumpBufferCounter = 0f;
+            coyoteCounter = 0f;
         }
+    }
+
+    /// <summary>Impulso para cima (usado ao pular em cima de um inimigo).</summary>
+    public void Bounce(float force)
+    {
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, force);
+        isJumping = jumpAction.IsPressed();
+        coyoteCounter = 0f;
+    }
+
+    private void OnJumpPerformed(InputAction.CallbackContext context)
+    {
+        jumpBufferCounter = jumpBufferTime;
     }
 
     private void OnJumpCanceled(InputAction.CallbackContext context)
@@ -256,6 +293,11 @@ public class PlatformController : MonoBehaviour
 
     public void Atirar()
     {
+        if (!controlEnabled || Time.time < nextShotTime)
+            return;
+
+        nextShotTime = Time.time + shotCooldown;
+
         if (projetilPrefab == null || pontoDeDisparo == null)
         {
             Debug.LogError("Prefab ou ponto de disparo não configurado!");

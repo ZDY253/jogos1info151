@@ -3649,7 +3649,7 @@ MonoBehaviour:
   levelNumber: 2
   levelTitle: 'Fase 2: Escola Karakura'
   totalCoins: 10
-  timeLimit: 0
+  timeLimit: 80
   nextScene: level 3
 --- !u!4 &2008599077
 Transform:

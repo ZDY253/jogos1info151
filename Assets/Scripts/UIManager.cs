@@ -18,6 +18,9 @@ public class UIManager : MonoBehaviour
     private GameObject hudPanel;
     private GameObject menuPanel;
     private GameObject controlsHint;
+    private readonly System.Collections.Generic.List<GameObject> levelButtons = new System.Collections.Generic.List<GameObject>();
+    private TextMeshProUGUI lockLabel;
+
     private GameObject overlay;
     private GameObject endPanel;
 
@@ -89,7 +92,7 @@ public class UIManager : MonoBehaviour
         rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
         rt.pivot = new Vector2(0f, 1f);
         rt.anchoredPosition = new Vector2(24f, -24f);
-        rt.sizeDelta = new Vector2(560f, 190f);
+        rt.sizeDelta = new Vector2(560f, 140f);
 
         hudPanel = panel.gameObject;
 
@@ -103,8 +106,14 @@ public class UIManager : MonoBehaviour
         totalLabel = MakeLabel(panel.transform, "Total", 24, TextAlignmentOptions.Left, new Color(0.85f, 0.9f, 1f),
             new Vector2(18f, -96f), new Vector2(520f, 34f));
 
-        timerLabel = MakeLabel(panel.transform, "Tempo", 28, TextAlignmentOptions.Left, Color.white,
-            new Vector2(18f, -136f), new Vector2(520f, 36f));
+        // Contador de tempo grande, no centro do topo da tela (aparece so em fases com limite).
+        timerLabel = MakeLabel(parent, "Tempo", 64, TextAlignmentOptions.Center, Color.white,
+            Vector2.zero, new Vector2(500f, 90f));
+        timerLabel.fontStyle = FontStyles.Bold;
+        RectTransform trt = timerLabel.rectTransform;
+        trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 1f);
+        trt.pivot = new Vector2(0.5f, 1f);
+        trt.anchoredPosition = new Vector2(0f, -20f);
     }
 
     private void BuildMenu(Transform parent)
@@ -131,12 +140,18 @@ public class UIManager : MonoBehaviour
                 new Color(0.18f, 0.35f, 0.62f), new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(18f + i * 88f, -62f), new Vector2(76f, 58f), out _);
 
+            levelButtons.Add(button.gameObject);
+
             button.onClick.AddListener(() =>
             {
-                if (GameManager.Instance != null)
+                if (GameManager.Instance != null && GameManager.Instance.AllLevelsCompleted)
                     GameManager.Instance.LoadLevel(number);
             });
         }
+
+        lockLabel = MakeLabel(panel.transform, "Bloqueio", 22, TextAlignmentOptions.TopLeft,
+            new Color(1f, 0.85f, 0.4f), new Vector2(18f, -62f), new Vector2(440f, 60f));
+        lockLabel.text = "Termine as 5 fases para liberar a escolha de fase.";
 
         Button quit = MakeButton(panel.transform, "Sair", "Sair", 24,
             new Color(0.55f, 0.18f, 0.18f), new Vector2(0f, 1f), new Vector2(0f, 1f),
@@ -215,11 +230,9 @@ public class UIManager : MonoBehaviour
 
         hudPanel.SetActive(gameplay);
 
-        // A cena Menu ja tem a propria interface feita a mao.
-        // Nesse caso nao mostramos o menu extra criado por codigo.
-        bool sceneHasOwnCanvas = SceneHasExternalCanvas();
-
-        menuPanel.SetActive(!gameplay && !sceneHasOwnCanvas);
+        // O painel (escolha de fase + Sair) aparece em toda cena sem fase, ou seja, no Menu.
+        menuPanel.SetActive(!gameplay);
+        RefreshMenu();
         controlsHint.SetActive(gameplay);
         overlay.SetActive(false);
 
@@ -229,27 +242,44 @@ public class UIManager : MonoBehaviour
             timerLabel.gameObject.SetActive(false);
     }
 
-    private bool SceneHasExternalCanvas()
+    private void RefreshMenu()
     {
-        Canvas[] canvases = Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None);
+        bool unlocked = GameManager.Instance != null && GameManager.Instance.AllLevelsCompleted;
 
-        foreach (Canvas canvas in canvases)
-        {
-            if (!canvas.transform.IsChildOf(transform))
-                return true;
-        }
+        foreach (GameObject button in levelButtons)
+            button.SetActive(unlocked);
 
-        return false;
+        if (lockLabel != null)
+            lockLabel.gameObject.SetActive(!unlocked);
     }
 
     private void Update()
     {
+        HandleEndScreenKeys();
+
         GameManager gameManager = GameManager.Instance;
 
         if (gameManager == null || !gameManager.LevelActive)
             return;
 
         RefreshHud();
+    }
+
+    // Atalhos: R ou Enter para tentar de novo; Enter para a proxima fase.
+    private void HandleEndScreenKeys()
+    {
+        if (overlay == null || !overlay.activeSelf)
+            return;
+
+        UnityEngine.InputSystem.Keyboard keyboard = UnityEngine.InputSystem.Keyboard.current;
+        if (keyboard == null)
+            return;
+
+        bool enter = keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame;
+        bool retry = keyboard.rKey.wasPressedThisFrame;
+
+        if ((endMode == EndMode.GameOver && (retry || enter)) || (endMode == EndMode.Complete && enter))
+            OnPrimaryClicked();
     }
 
     private void RefreshHud()
@@ -272,6 +302,7 @@ public class UIManager : MonoBehaviour
 
             float time = Mathf.Max(0f, gameManager.TimeRemaining);
             timerLabel.text = "Tempo: " + Mathf.CeilToInt(time) + "s";
+            timerLabel.fontSize = time <= 10f ? 80f : 64f;
             timerLabel.color = time <= 10f ? new Color(1f, 0.35f, 0.35f) : Color.white;
         }
         else
@@ -291,7 +322,7 @@ public class UIManager : MonoBehaviour
                               "Moedas nesta fase: " + coins + "/" + totalCoins + "\n" +
                               "Mortes: " + deaths;
 
-        primaryLabel.text = "Tentar de novo";
+        primaryLabel.text = "Tentar de novo (R)";
         secondaryLabel.text = "Menu";
         secondaryButton.gameObject.SetActive(true);
 
@@ -308,7 +339,7 @@ public class UIManager : MonoBehaviour
         endDescription.text = "Moedas nesta fase: <b>" + coins + "/" + totalCoins + "</b>\n" +
                               "Moedas totais: " + GameManager.Instance.TotalCoins;
 
-        primaryLabel.text = isLastLevel ? "Voltar ao menu" : "Proxima fase";
+        primaryLabel.text = isLastLevel ? "Voltar ao menu (Enter)" : "Proxima fase (Enter)";
         secondaryLabel.text = "Menu";
         secondaryButton.gameObject.SetActive(!isLastLevel);
 

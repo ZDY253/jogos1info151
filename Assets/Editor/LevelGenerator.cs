@@ -147,7 +147,7 @@ public static class LevelGenerator
             number = 1,
             title = "Fase 1: Karakura",
             next = "level2",
-            timeLimit = 0f,
+            timeLimit = 90f,
             spawn = new Vector2(-14f, -0.1f),
             goalX = 73f,
             platforms = new[]
@@ -192,7 +192,7 @@ public static class LevelGenerator
             number = 2,
             title = "Fase 2: Escola Karakura",
             next = "level 3",
-            timeLimit = 0f,
+            timeLimit = 90f,
             spawn = new Vector2(-14f, -0.1f),
             goalX = 75f,
             platforms = new[]
@@ -239,7 +239,7 @@ public static class LevelGenerator
             number = 3,
             title = "Fase 3: Hueco Mundo",
             next = "level 4",
-            timeLimit = 0f,
+            timeLimit = 80f,
             spawn = new Vector2(-14f, -0.1f),
             goalX = 76f,
             platforms = new[]
@@ -288,7 +288,7 @@ public static class LevelGenerator
             number = 4,
             title = "Fase 4: Soul Society",
             next = "level 5",
-            timeLimit = 0f,
+            timeLimit = 70f,
             spawn = new Vector2(-14f, -0.1f),
             goalX = 78f,
             platforms = new[]

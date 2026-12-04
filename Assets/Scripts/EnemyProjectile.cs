@@ -44,7 +44,7 @@ public class EnemyProjectile : MonoBehaviour
             return;
         }
 
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy") || other.isTrigger)
             return;
 
         Destroy(gameObject);
