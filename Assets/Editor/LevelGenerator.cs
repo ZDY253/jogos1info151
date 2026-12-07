@@ -27,6 +27,15 @@ public static class LevelGenerator
     private const string ArrowControllerPath = "Assets/Animations/FlechaEnergia.controller";
     private const string ArrowSheetPath = "Assets/Sprites/Perigos/Sprite Sheet de Flechas de Energia Azul.png";
 
+    private static readonly string[] FloorPaths =
+    {
+        "Assets/Sprites/Cenarios/Pisos/piso_fase1.png",
+        "Assets/Sprites/Cenarios/Pisos/piso_fase2.png",
+        "Assets/Sprites/Cenarios/Pisos/piso_fase3.png",
+        "Assets/Sprites/Cenarios/Pisos/piso_fase4.png",
+        "Assets/Sprites/Cenarios/Pisos/piso_fase5.png"
+    };
+
     private static readonly string[] BackgroundPaths =
     {
         "Assets/Sprites/Cenarios/Paisagem Urbana Pixelada de Karakura.png",
@@ -471,8 +480,10 @@ public static class LevelGenerator
                 break;
         }
 
+        Sprite floorSprite = AssetDatabase.LoadAssetAtPath<Sprite>(FloorPaths[spec.number - 1]);
+
         foreach (Plat plat in spec.platforms)
-            CreatePlatform(plat, white, litMaterial, bodyColor, topColor);
+            CreatePlatform(plat, white, litMaterial, bodyColor, topColor, floorSprite);
 
         // ------------------------------------------------------------ Espinhos
         GameObject spikePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(SpikePrefabPath);
@@ -598,7 +609,8 @@ public static class LevelGenerator
         Debug.Log("Fase " + spec.number + " gerada: " + scenePath);
     }
 
-    private static void CreatePlatform(Plat plat, Sprite white, Material litMaterial, Color bodyColor, Color topColor)
+    private static void CreatePlatform(Plat plat, Sprite white, Material litMaterial, Color bodyColor, Color topColor,
+        Sprite floorSprite)
     {
         GameObject platform = new GameObject("Plataforma");
         platform.layer = 6;
@@ -609,24 +621,36 @@ public static class LevelGenerator
 
         GameObject body = new GameObject("Corpo");
         body.transform.SetParent(platform.transform, false);
-        body.transform.localScale = new Vector3(plat.w, plat.h, 1f);
 
         SpriteRenderer bodyRenderer = body.AddComponent<SpriteRenderer>();
-        bodyRenderer.sprite = white;
-        bodyRenderer.color = bodyColor;
         bodyRenderer.sortingOrder = 0;
         bodyRenderer.sharedMaterial = litMaterial;
 
-        GameObject top = new GameObject("Topo");
-        top.transform.SetParent(platform.transform, false);
-        top.transform.localPosition = new Vector3(0f, plat.h / 2f - 0.09f, 0f);
-        top.transform.localScale = new Vector3(plat.w, 0.18f, 1f);
+        if (floorSprite != null)
+        {
+            // O piso em pixel art ja contem a faixa de topo.
+            bodyRenderer.sprite = floorSprite;
+            bodyRenderer.color = Color.white;
+            bodyRenderer.drawMode = SpriteDrawMode.Tiled;
+            bodyRenderer.size = new Vector2(plat.w, plat.h);
+        }
+        else
+        {
+            body.transform.localScale = new Vector3(plat.w, plat.h, 1f);
+            bodyRenderer.sprite = white;
+            bodyRenderer.color = bodyColor;
 
-        SpriteRenderer topRenderer = top.AddComponent<SpriteRenderer>();
-        topRenderer.sprite = white;
-        topRenderer.color = topColor;
-        topRenderer.sortingOrder = 1;
-        topRenderer.sharedMaterial = litMaterial;
+            GameObject top = new GameObject("Topo");
+            top.transform.SetParent(platform.transform, false);
+            top.transform.localPosition = new Vector3(0f, plat.h / 2f - 0.09f, 0f);
+            top.transform.localScale = new Vector3(plat.w, 0.18f, 1f);
+
+            SpriteRenderer topRenderer = top.AddComponent<SpriteRenderer>();
+            topRenderer.sprite = white;
+            topRenderer.color = topColor;
+            topRenderer.sortingOrder = 1;
+            topRenderer.sharedMaterial = litMaterial;
+        }
     }
 
     private static void CreateShooter(Vector2 position, Sprite white, Material litMaterial, GameObject enemyPrefab,

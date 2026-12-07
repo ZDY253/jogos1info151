@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
@@ -25,6 +26,7 @@ public class PlatformController : MonoBehaviour
 
     [Header("Shot Cooldown")]
     [SerializeField] private float shotCooldown = 0.4f;
+    [SerializeField] private float chargeSeconds = 1f;
 
     [Header("Ground Check")]
     [SerializeField] private Transform groundCheckPoint;
@@ -53,6 +55,7 @@ public class PlatformController : MonoBehaviour
     private float coyoteCounter;
     private float jumpBufferCounter;
     private float nextShotTime;
+    private Coroutine chargeCoroutine;
 
     public bool IsGrounded => isGrounded;
 
@@ -293,16 +296,32 @@ public class PlatformController : MonoBehaviour
 
     public void Atirar()
     {
-        if (!controlEnabled || Time.time < nextShotTime)
+        if (!controlEnabled || Time.time < nextShotTime || chargeCoroutine != null)
             return;
 
-        nextShotTime = Time.time + shotCooldown;
+        // Primeiro o Ichigo carrega o Getsuga; o tiro sai so ao fim da animacao.
+        nextShotTime = Time.time + chargeSeconds + shotCooldown;
+
+        if (anim != null)
+            anim.SetTrigger("Atirar");
 
         if (projetilPrefab == null || pontoDeDisparo == null)
         {
             Debug.LogError("Prefab ou ponto de disparo não configurado!");
             return;
         }
+
+        chargeCoroutine = StartCoroutine(DispararAposCarga());
+    }
+
+    private IEnumerator DispararAposCarga()
+    {
+        yield return new WaitForSeconds(chargeSeconds);
+
+        chargeCoroutine = null;
+
+        if (!controlEnabled || projetilPrefab == null || pontoDeDisparo == null)
+            yield break;
 
         GameObject tiro = Instantiate(
             projetilPrefab,
