@@ -216,7 +216,7 @@ public class UIManager : MonoBehaviour
         rt.anchorMin = rt.anchorMax = new Vector2(0f, 0f);
         rt.pivot = new Vector2(0f, 0f);
 
-        hint.text = "Setas: mover    Espaco: pular    V: atirar";
+        hint.text = "Setas: mover   V: atirar";
         hint.gameObject.name = "Dica de Controles";
 
         controlsHint = hint.gameObject;
