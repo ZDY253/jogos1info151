@@ -209,14 +209,14 @@ public class UIManager : MonoBehaviour
 
     private void BuildControlsHint(Transform parent)
     {
-        TextMeshProUGUI hint = MakeLabel(parent, "Controles", 20, TextAlignmentOptions.Left,
+        TextMeshProUGUI hint = MakeLabel(parent, "Controles", 36, TextAlignmentOptions.Left,
             new Color(1f, 1f, 1f, 0.75f), new Vector2(24f, 20f), new Vector2(900f, 40f));
 
         RectTransform rt = hint.rectTransform;
         rt.anchorMin = rt.anchorMax = new Vector2(0f, 0f);
         rt.pivot = new Vector2(0f, 0f);
 
-        hint.text = "Setas/A-D: mover    Espaco: pular    V: atirar";
+        hint.text = "Setas: mover    Espaco: pular    V: atirar";
         hint.gameObject.name = "Dica de Controles";
 
         controlsHint = hint.gameObject;
